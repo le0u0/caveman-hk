@@ -2,6 +2,13 @@
 
 所有重要改動都會記錄喺呢度。格式跟 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號跟 [Semantic Versioning](https://semver.org/)。
 
+## [1.1.0](https://github.com/le0u0/caveman-hk/compare/v1.0.1...v1.1.0) (2026-12-28)
+
+
+### Features
+
+* add interactive /caveman-hk init wizard, diu 0-3 levels, and smoother Cantonese rules ([b059a57](https://github.com/le0u0/caveman-hk/commit/b059a572e4398209f4c0a91c123fc11eae9922fe))
+
 ## [1.0.1](https://github.com/le0u0/caveman-hk/compare/v1.0.0...v1.0.1) (2026-12-28)
 
 
