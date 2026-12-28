@@ -1,6 +1,6 @@
 {
   "name": "caveman-hk",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Always reply in natural Hong Kong Cantonese (中英夾雜) with caveman-style token compression.",
   "author": {
     "name": "le0u0",

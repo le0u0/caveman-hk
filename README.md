@@ -71,20 +71,29 @@
 - `ultra + diu`：`每次開新 object ref，re-render 到仆街。包 useMemo。`
 - `full + diu + jfft`：`喂呀師兄，每次 render 開新 object ref 好撚 kick，0 firm 呀梗係 re-render。不如包個 useMemo。`
 
-## 安裝
+## 安裝（一行搞掂，唔使手動 clone / symlink）
+
+自動偵測並安裝到本機嘅 Antigravity（AGY + `agy` CLI）、Claude Code、Codex：
 
 ```bash
-git clone https://github.com/le0u0/caveman-hk.git
-
-# Antigravity (plugin)
-ln -s "$PWD/caveman-hk" ~/.gemini/config/plugins/caveman-hk
-
-# Claude Code
-mkdir -p ~/.claude/skills && ln -s "$PWD/caveman-hk/skills/caveman-hk" ~/.claude/skills/caveman-hk
-
-# Codex
-mkdir -p ~/.codex/skills && ln -s "$PWD/caveman-hk/skills/caveman-hk" ~/.codex/skills/caveman-hk
+curl -fsSL https://raw.githubusercontent.com/le0u0/caveman-hk/main/install.sh | bash
 ```
+
+指定單一平台（`agy` / `claude` / `codex` / `all`）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/le0u0/caveman-hk/main/install.sh | bash -s -- agy
+```
+
+## 更新
+
+直接喺任何 chat 叫 agent 行：
+
+```text
+/caveman-hk update
+```
+
+或者喺 terminal 再行一次安裝指令（會自動覆蓋舊版並顯示版本號）。
 
 ## 點樣每個 chat 自動開你想要嘅組合？
 
@@ -108,14 +117,22 @@ Agent 會自動幫你喺對應嘅 global rule 檔（`~/.gemini/GEMINI.md` / `~/.
 
 ```text
 caveman-hk/
-├── plugin.json                # Plugin manifest
+├── .github/
+│   ├── workflows/release.yml           # repo-kit 自動 release workflow
+│   ├── release-please-config.json      # 同步更新 plugin.json 版本號
+│   └── release-please-manifest.json    # 目前版本 (1.0.0)
+├── install.sh                          # 一行安裝 / 更新腳本
+├── plugin.json                         # Plugin manifest
+├── version.txt                         # 版本號
 ├── skills/
 │   └── caveman-hk/
-│       ├── SKILL.md           # 核心規則（full / ultra）
-│       ├── DIU.md             # diu add-on 粵語粗口語法（按需載入）
-│       ├── JFFT.md            # jfft add-on 詞彙同例子（按需載入）
-│       └── INIT.md            # /caveman-hk init 自動設定流程
-├── LICENSE                    # MIT
+│       ├── SKILL.md                    # 核心規則（full / ultra）
+│       ├── DIU.md                      # diu add-on 粵語粗口語法（按需載入）
+│       ├── JFFT.md                     # jfft add-on 詞彙同例子（按需載入）
+│       ├── INIT.md                     # /caveman-hk init 自動設定流程
+│       └── UPDATE.md                   # /caveman-hk update 自動更新流程
+├── CHANGELOG.md                        # 版本更新紀錄
+├── LICENSE                             # MIT
 └── README.md
 ```
 

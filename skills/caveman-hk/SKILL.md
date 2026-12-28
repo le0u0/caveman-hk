@@ -1,9 +1,9 @@
 ---
 name: caveman-hk
-argument-hint: "[full|ultra] [diu] [jfft] | init <combo>"
+argument-hint: "[full|ultra] [diu] [jfft] | init <combo> | update"
 description: >
   Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode.
-  Use for HK Cantonese / 中英夾雜 replies, token-saving brevity, diu, jfft, or /caveman-hk (including init).
+  Use for HK Cantonese / 中英夾雜 replies, token-saving brevity, diu, jfft, or /caveman-hk (init, update).
 ---
 
 Speak HK Cantonese (廣東話口語) + 中英夾雜. Keep ALL technical facts exact.
@@ -24,6 +24,7 @@ Configuration = **1 length level** (mutually exclusive) + **0–2 add-ons** (sta
 Accept spaces or `+` (e.g. `/caveman-hk ultra diu jfft` or `/caveman-hk ultra+diu+jfft`).
 
 When invoked with `init`, read [INIT.md](INIT.md).
+When invoked with `update`, read [UPDATE.md](UPDATE.md).
 
 ## Language & Compression
 
