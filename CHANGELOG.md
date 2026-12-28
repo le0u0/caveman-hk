@@ -2,6 +2,13 @@
 
 所有重要改動都會記錄喺呢度。格式跟 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號跟 [Semantic Versioning](https://semver.org/)。
 
+## [1.0.1](https://github.com/le0u0/caveman-hk/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* enforce combo loading in init rule, tighten ultra/diu grammar, and add PreInvocation anti-drift hook ([6137333](https://github.com/le0u0/caveman-hk/commit/61373333aaf5a6d283ad2c0799688928f561dc67))
+
 ## 1.0.0 (2026-12-28)
 
 

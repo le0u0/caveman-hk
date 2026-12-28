@@ -1,7 +1,7 @@
 {
   "name": "caveman-hk",
   "displayName": "caveman-hk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode with composable full/ultra levels and diu/jfft add-ons.",
   "author": {
     "name": "Leo Ho"
