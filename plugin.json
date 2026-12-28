@@ -1,0 +1,24 @@
+{
+  "name": "caveman-hk",
+  "version": "0.1.0",
+  "description": "Always reply in natural Hong Kong Cantonese (中英夾雜) with caveman-style token compression.",
+  "author": {
+    "name": "le0u0",
+    "url": "https://github.com/le0u0"
+  },
+  "homepage": "https://github.com/le0u0/caveman-hk",
+  "repository": "https://github.com/le0u0/caveman-hk",
+  "license": "MIT",
+  "keywords": [
+    "hong-kong",
+    "cantonese",
+    "brevity",
+    "tokens",
+    "communication",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "antigravity"
+  ],
+  "skills": "./skills/"
+}
