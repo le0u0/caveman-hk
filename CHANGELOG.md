@@ -2,6 +2,20 @@
 
 所有重要改動都會記錄喺呢度。格式跟 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號跟 [Semantic Versioning](https://semver.org/)。
 
+## 1.0.0 (2026-12-28)
+
+
+### Features
+
+* composable modes (full/ultra + diu/jfft), init command, and Cantonese README ([cd7ae99](https://github.com/le0u0/caveman-hk/commit/cd7ae99a4463052b18c7128b9fb8887621f0b953))
+* initial caveman-hk plugin and multi-agent skill ([f717c95](https://github.com/le0u0/caveman-hk/commit/f717c9537ad5130b7cc1fcc648d0cace13a324cf))
+* release 1.0.0 with repo-kit workflow, install.sh, and /caveman-hk update ([a12764c](https://github.com/le0u0/caveman-hk/commit/a12764c05139dfe13408fbff6c10addfea7a688d))
+
+
+### Miscellaneous Chores
+
+* trigger v1.0.0 release ([6b4111c](https://github.com/le0u0/caveman-hk/commit/6b4111c338fafbfe6b64d2884b0d38c32cc107f1))
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
