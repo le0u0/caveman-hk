@@ -1,6 +1,6 @@
 # caveman-hk
 
-繁體香港廣東話 + caveman 式壓縮，慳 token 兼睇得舒服。
+廣東話 + caveman 式壓縮，慳 token 兼睇得舒服。
 
 支援 Claude Code、Codex、Antigravity、Cursor。
 
@@ -9,7 +9,7 @@
 - [安裝](#安裝)
 - [用法](#用法)
 - [例子](#例子)
-- [慳 Token 原理](#慳-token-原理)
+- [點樣慳Token?](#點樣慳token)
 - [鳴謝同授權](#鳴謝同授權)
 
 ## 安裝
@@ -52,19 +52,19 @@ Customize → From GitHub Repository → `le0u0/caveman-hk` → 安裝 `caveman-
 
 ## 用法
 
-**1 個長度（互斥）** + **0–2 個 Add-on（可疊加）**：
+唔使記 combo，直接行 `/caveman-hk init`，AI 會逐條問你 3 條設定並自動寫入 global rule：
 
-| 類型 | 名稱 | 效果 |
-| --- | --- | --- |
-| 長度 | `full` *(預設)* | 簡潔廣東話，最多 0–1 個語氣詞 |
-| 長度 | `ultra` | 最短重點，零語氣詞 |
-| Add-on | `diu` | 粵語粗口（`唔撚使`、`咪撚`、`隻閪 API`、`啦屌`） |
-| Add-on | `jfft` | JFFT 潮語（`喂呀`、`師兄呀`、`firm`、`0尊`、`少 kick`、`唔建議`、`點部署`） |
+1. **壓縮程度（`length`）**：`full`（簡潔廣東話） / `ultra`（最短重點，零語氣詞）
+2. **JFFT（`jfft`）**：`on` / `off`
+3. **粗口程度（`diu`）**：
+   - `0` — 冇粗口
+   - `1` — 輕度（成段 1 句點綴）
+   - `2` — 中度（每 1–2 句自然粗口）
+   - `3` — 爆粗（句句地道粗口，火力全開）
 
 | 指令 | 作用 |
 | --- | --- |
-| `/caveman-hk [full\|ultra] [diu] [jfft]` | 切換組合（空格或 `+` 都得，如 `/caveman-hk ultra+diu+jfft`） |
-| `/caveman-hk init <combo>` | 寫入 1 行 global rule，每個 chat 自動開 |
+| `/caveman-hk init` | 互動式逐項設定，每個 chat 自動套用 |
 | `/caveman-hk update` | 更新至最新版 |
 | `stop caveman-hk` / `normal mode` | 暫停 |
 
@@ -74,15 +74,30 @@ Customize → From GitHub Repository → `le0u0/caveman-hk` → 安裝 `caveman-
 
 **問：「Should we deploy this PR now?」**
 
-| 組合 | 回覆 |
+### 長度（`length`）
+| 設定 | 回覆 |
 | --- | --- |
 | `full` | `Approach make sense。Deploy 前 double check edge case，費事出 bug 難 handle。` |
-| `ultra` | `Approach OK。Check edge case 先 deploy，免出 bug。` |
-| `ultra + diu` | `Approach OK，咪撚急 deploy。Check 撚晒 edge case 先，免仆街。` |
-| `full + jfft` | `師兄呀，個 approach 算 firm，但未 check edge case 就 deploy？唔建議。Check 晒先啦，點部署？` |
-| `ultra + diu + jfft` | `Approach firm，咪撚急 deploy。未 check edge case 0 firm，check 先師兄。` |
+| `ultra` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
 
-## 慳 Token 原理
+### JFFT（`jfft`，以 `ultra` 為例）
+| 設定 | 回覆 |
+| --- | --- |
+| `jfft:off` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
+| `jfft:on` | `師兄 approach firm，未 check edge case 唔建議 deploy，check 晒先。` |
+
+### 粗口（`diu`，以 `ultra` 為例）
+| 設定 | 回覆 |
+| --- | --- |
+| `diu:0` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
+| `diu:1` | `Approach OK 咪撚急住 deploy，check edge case 先。` |
+| `diu:2` | `Approach 冇撚問題，咪撚急住 deploy。Check 撚晒啲 edge case 先啦屌，費事 prod 仆街。` |
+| `diu:3` | `屌 approach 係冇撚問題但你咪撚咁急 deploy。Check 撚晒啲閪 edge case 先啦仆街，一陣 prod 爆到柒晒邊撚個執？` |
+
+### 疊加示例（`ultra + jfft:on + diu:2`）
+> `師兄 approach 算 firm 但咪撚急住 deploy，未 check 撚晒 edge case 0 firm，check 咗先啦屌。`
+
+## 點樣慳Token?
 
 粵語專用字（`嘅/喎/㗎/喺/啲`）喺 tokenizer 通常 1 字 = 1–2 tokens，長講口語反而貴。呢個 plugin 靠 4 點慳：
 

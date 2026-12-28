@@ -4,13 +4,13 @@
     "name": "Leo Ho"
   },
   "metadata": {
-    "description": "Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode."
+    "description": "Compressed Hong Kong Cantonese response mode."
   },
   "plugins": [
     {
       "name": "caveman-hk",
       "source": ".",
-      "description": "Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode with composable full/ultra levels and diu/jfft add-ons."
+      "description": "Compressed Hong Kong Cantonese response mode with configurable length, jfft, and diu (0-3) levels."
     }
   ]
 }
