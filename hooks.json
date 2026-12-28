@@ -1,0 +1,11 @@
+{
+  "caveman-hk-reminder": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/pre-invocation.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

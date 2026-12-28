@@ -13,7 +13,7 @@ Configure the running agent to always apply `caveman-hk` in every chat.
    - Create the file (and parent directory) if missing.
    - If a line referencing `caveman-hk` already exists, replace it in place; otherwise append this single line:
      ```markdown
-     - Always use `caveman-hk` skill with `<combo>` silently.
+     - Always use `caveman-hk` (`<combo>`): read `caveman-hk` `SKILL.md` (and active `DIU.md` / `JFFT.md`) first, then reply in that style every turn.
      ```
    - Never copy the body of `SKILL.md` into the rule file.
 4. **Verify & confirm:** Re-read the rule file to confirm it contains **exactly one** `caveman-hk` rule line matching `<combo>`, then confirm completion in 1 line.
