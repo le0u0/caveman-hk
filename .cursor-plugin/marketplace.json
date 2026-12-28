@@ -1,0 +1,16 @@
+{
+  "name": "caveman-hk",
+  "owner": {
+    "name": "Leo Ho"
+  },
+  "metadata": {
+    "description": "Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode."
+  },
+  "plugins": [
+    {
+      "name": "caveman-hk",
+      "source": ".",
+      "description": "Compressed Traditional Chinese HK Cantonese (中英夾雜) response mode with composable full/ultra levels and diu/jfft add-ons."
+    }
+  ]
+}
