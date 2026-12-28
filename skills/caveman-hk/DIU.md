@@ -26,8 +26,8 @@ Use authentic Hong Kong Cantonese profanity integrated into Cantonese **grammar*
 - **`ultra + diu`:** `Approach OK，咪撚急 deploy。Check 撚晒 edge case 先，免仆街。`
 
 **"Why React component re-render?"**
-- **`full + diu`:** `每次 render 都開新 object ref，React 梗係唔撚停咁 re-render。用 useMemo 包撚住佢咪搞掂。`
-- **`ultra + diu`:** `每次開新 object ref，re-render 到仆街。包 useMemo。`
+- **`full + diu`:** `每次 render 都開新 object ref，React 梗係唔撚停咁 re-render。用 useMemo wrap 撚住佢咪搞掂。`
+- **`ultra + diu`:** `每次開新 object ref，re-render 到仆街。加 useMemo。`
 
 **"Why is this API returning 500?"**
 - **`full + diu`:** `隻閪 API 冇 handle null，payload 一空就爆 500。喺 handler 加返 guard，唔好再鳩接啦屌。`

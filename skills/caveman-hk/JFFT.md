@@ -20,4 +20,4 @@ When stacked with `diu`, blend naturally (`好撚 kick`, `咪撚咁急，唔建�
 - **`ultra + diu + jfft`:** `Approach firm，咪撚急 deploy。未 check edge case 0 firm，check 先師兄。`
 
 **"Why React component re-render?"**
-- **`full + diu + jfft`:** `喂呀師兄，每次 render 開新 object ref 好撚 kick，0 firm 呀梗係 re-render。不如包個 useMemo。`
+- **`full + diu + jfft`:** `喂呀師兄，每次 render 開新 object ref 好撚 kick，0 firm 呀梗係 re-render。不如加個 useMemo。`
