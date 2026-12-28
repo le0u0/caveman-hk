@@ -14,3 +14,30 @@ jobs:
     with:
       config-file: .github/release-please-config.json
       manifest-file: .github/release-please-manifest.json
+
+  auto-merge:
+    needs: release
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - name: Merge open release PR
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUMBER=$(gh pr list --repo "${{ github.repository }}" --head "release-please--branches--main" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --squash --delete-branch
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish-release:
+    needs: auto-merge
+    if: needs.auto-merge.outputs.merged == 'true'
+    uses: le0u0/repo-kit/.github/workflows/release.yml@main
+    with:
+      config-file: .github/release-please-config.json
+      manifest-file: .github/release-please-manifest.json
