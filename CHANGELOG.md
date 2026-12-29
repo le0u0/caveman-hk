@@ -2,6 +2,13 @@
 
 所有重要改動都會記錄喺呢度。格式跟 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號跟 [Semantic Versioning](https://semver.org/)。
 
+## [1.2.0](https://github.com/le0u0/caveman-hk/compare/v1.1.0...v1.2.0) (2026-12-29)
+
+
+### Features
+
+* simplify to 3 on/off modes (0傾mode, 爛口mode, jfft台), rewrite in natural HK Cantonese, and upgrade update flow ([bd6132f](https://github.com/le0u0/caveman-hk/commit/bd6132fa57dbc1033bb8b525495aa59fdb116e2c))
+
 ## [1.1.0](https://github.com/le0u0/caveman-hk/compare/v1.0.1...v1.1.0) (2026-12-28)
 
 
