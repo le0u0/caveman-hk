@@ -102,7 +102,7 @@ def main():
     if lankau:
         parts.append("爛口mode：每 1-2 句自然粗口中綴、地道連擊（咪撚柒鳩煩）或句尾（撚/鳩/閪/柒/仆街/啦屌），順口先落，唔好疊兩個句尾。")
     if jfft:
-        parts.append("jfft台：自然加 1-2 個啱 feel 嘅 JFFT 口頭禪（喂呀/師兄/Ching/即係咁講/講真/firm/0 firm/出色/唔建議/小癲/拍定手先/一波/好撚 kick/鳩搞/做比你/我冇辦法相信/真心有撚病/ON9啊！？/屌咪/點部署/是）。")
+        parts.append("jfft台：自然加 1-2 個啱 feel 嘅 JFFT 口頭禪（喂呀/師兄/Ching/即係咁講/講真/firm/0 firm/出色/有feel/唔建議/小癲/拍定手先/一波/好撚 kick/鳩搞/做比你/我冇辦法相信/真心有撚病/ON9啊！？/屌咪/點部署/是）。")
 
     out = {
         "injectSteps": [
