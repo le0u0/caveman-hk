@@ -2,6 +2,13 @@
 
 所有重要改動都會記錄喺呢度。格式跟 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號跟 [Semantic Versioning](https://semver.org/)。
 
+## [1.4.0](https://github.com/le0u0/caveman-hk/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* add 有feel to jfft台 ([f049e3b](https://github.com/le0u0/caveman-hk/commit/f049e3bdb46170c2b79e48d3cbbe832df820151f))
+
 ## [1.3.0](https://github.com/le0u0/caveman-hk/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 
