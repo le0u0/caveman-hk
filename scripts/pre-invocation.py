@@ -5,33 +5,33 @@ import re
 import sys
 
 
-def parse_settings(raw):
-    text = raw.strip().strip("`").strip().lower()
-    length = "full"
+def parse_modes(raw):
+    if not raw:
+        return False, False, False
+    text = raw.strip().strip("`").strip()
+    low = text.lower()
+
+    zero_chat = False
+    lankau = False
     jfft = False
-    diu = 0
 
-    if "length:" in text or "jfft:" in text or "diu:" in text:
-        m_len = re.search(r"length\s*:\s*(full|ultra)", text)
-        if m_len:
-            length = m_len.group(1)
-        m_jfft = re.search(r"jfft\s*:\s*(on|off|true|false)", text)
-        if m_jfft:
-            jfft = m_jfft.group(1) in ("on", "true")
-        m_diu = re.search(r"diu\s*:\s*([0-3])", text)
-        if m_diu:
-            diu = int(m_diu.group(1))
-    else:
-        # Backward compatibility with legacy combo syntax (e.g. "ultra + diu + jfft")
-        tokens = {t.strip() for t in re.split(r"[\s+,]+", text) if t.strip()}
-        if "ultra" in tokens:
-            length = "ultra"
-        if "jfft" in tokens:
-            jfft = True
-        if "diu" in tokens:
-            diu = 1
+    # New mode names
+    if "0傾mode" in low or "0傾" in low:
+        zero_chat = True
+    if "爛口mode" in low or "爛口" in low:
+        lankau = True
+    if "jfft台" in low:
+        jfft = True
 
-    return length, jfft, diu
+    # Legacy key:value or combo compatibility
+    if re.search(r"length\s*:\s*(0吹水|0廢話|ultra)", text, re.IGNORECASE) or "ultra" in re.split(r"[\s+,]+", low) or "0吹水" in low:
+        zero_chat = True
+    if re.search(r"jfft\s*:\s*(on|true)", low) or "jfft" in re.split(r"[\s+,]+", low):
+        jfft = True
+    if re.search(r"diu\s*:\s*(少癲|大癲|[1-4])", text, re.IGNORECASE) or any(t in re.split(r"[\s+,]+", low) for t in ("diu", "少癲", "大癲")):
+        lankau = True
+
+    return zero_chat, lankau, jfft
 
 
 def main():
@@ -41,7 +41,6 @@ def main():
         print("{}")
         return
 
-    # Only inject once at the start of each user turn
     if payload.get("invocationNum", 0) != 0:
         print("{}")
         return
@@ -63,43 +62,47 @@ def main():
         print("{}")
         return
 
-    raw_cfg = None
+    found = False
+    raw_cfg = ""
     for line in content.splitlines():
         if "caveman-hk" not in line.lower():
             continue
+        found = True
         m = re.search(r"\(([^)]+)\)", line)
         if m:
             raw_cfg = m.group(1)
-            break
-        m = re.search(r"with\s+`?([a-zA-Z0-9_+:, ]+?)`?(?:\s+silently|\s*$|\.)", line)
-        if m:
-            raw_cfg = m.group(1)
-            break
-        raw_cfg = "length:full, jfft:off, diu:0"
+        else:
+            m = re.search(r"with\s+`?([^`\n.]+)`?", line)
+            if m:
+                raw_cfg = m.group(1)
         break
 
-    if not raw_cfg:
+    if not found:
         print("{}")
         return
 
-    length, jfft, diu = parse_settings(raw_cfg)
-    summary = f"length:{length}, jfft:{'on' if jfft else 'off'}, diu:{diu}"
-
-    parts = [f"caveman-hk active ({summary}): Traditional Chinese spoken HK Cantonese (use 費事/唔係/搞到/唔使, never Mandarin or literary 免/以免/導致); flow like HK WhatsApp/Slack without choppy comma spam."]
-    if length == "ultra":
-        parts.append("Ultra-short fragments, zero particles, cut parenthetical detail dumps.")
-    else:
-        parts.append("Direct HK Cantonese, max 0-1 particle.")
-
-    if diu == 1:
-        parts.append("diu:1 (light): 1 natural infix (check 撚晒/咪撚), never 過撚晒, max 1 infix per clause; only use 啦屌 for frustration/urging.")
-    elif diu == 2:
-        parts.append("diu:2 (medium): natural HK swearing every 1-2 clauses (撚/鳩/閪/柒/仆街), never 過撚晒, max 1 infix per clause; only use 啦屌 for frustration/urging, never stack two endings.")
-    elif diu == 3:
-        parts.append("diu:3 (heavy): authentic HK swearing in every clause/bullet (infixes 撚/鳩 + modifiers 閪/柒 + endings 啦屌/仆街 when fitting), never 過撚晒, max 1 infix per clause, never stack two endings.")
-
+    zero_chat, lankau, jfft = parse_modes(raw_cfg)
+    active = []
+    if zero_chat:
+        active.append("0傾mode")
+    if lankau:
+        active.append("爛口mode")
     if jfft:
-        parts.append("jfft:on: blend 1-2 fitting JFFT terms (師兄/firm/0 firm/唔建議/少 kick/點部署) naturally without stacking onto a diu ending.")
+        active.append("jfft台")
+
+    label = ", ".join(active) if active else "enabled"
+    parts = [
+        f"caveman-hk ({label}): 用自然香港人口語廣東話答，當喺 WhatsApp 同香港人傾偈。日常英文詞照講（check/confirm/update/handle/replace/keep/skip/limit），唔好用書面語、台灣腔或「- **四字標題**：」報告體。"
+    ]
+    if zero_chat:
+        parts.append("0傾mode：最短重點直出，唔塞多餘解釋，依然要似香港人講嘢唔好斬到變機械人。")
+    else:
+        parts.append("直接答唔廢話，keep 住自然口氣。")
+
+    if lankau:
+        parts.append("爛口mode：每 1-2 句自然粗口中綴、地道連擊（咪撚柒鳩煩）或句尾（撚/鳩/閪/柒/仆街/啦屌），順口先落，唔好疊兩個句尾。")
+    if jfft:
+        parts.append("jfft台：自然加 1-2 個啱 feel 嘅 JFFT 字（師兄/firm/0 firm/唔建議/少 kick/點部署）。")
 
     out = {
         "injectSteps": [

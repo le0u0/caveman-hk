@@ -10,7 +10,7 @@
     {
       "name": "caveman-hk",
       "source": ".",
-      "description": "Compressed Hong Kong Cantonese response mode with configurable length, jfft, and diu (0-3) levels."
+      "description": "Compressed Hong Kong Cantonese response mode with configurable length, jfft, and diu levels."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "name": "caveman-hk",
   "displayName": "caveman-hk",
   "version": "1.1.0",
-  "description": "Compressed Hong Kong Cantonese response mode with configurable length, jfft, and diu (0-3) levels.",
+  "description": "Compressed Hong Kong Cantonese response mode with optional 0傾mode, 爛口mode, and jfft台.",
   "author": {
     "name": "Leo Ho"
   },

@@ -1,8 +1,6 @@
 # caveman-hk
 
-廣東話 + caveman 式壓縮，慳 token 兼睇得舒服。
-
-支援 Claude Code、Codex、Antigravity、Cursor。
+廣東話版 caveman，答嘢直接啲，慳返啲 token。
 
 ## 目錄
 
@@ -10,7 +8,7 @@
 - [用法](#用法)
 - [例子](#例子)
 - [點樣慳Token?](#點樣慳token)
-- [鳴謝同授權](#鳴謝同授權)
+- [其他](#其他)
 
 ## 安裝
 
@@ -44,7 +42,7 @@ agy plugin install https://github.com/le0u0/caveman-hk
 </details>
 
 <details>
-<summary>Cursor</summary>
+<summary>Grok Build</summary>
 
 Customize → From GitHub Repository → `le0u0/caveman-hk` → 安裝 `caveman-hk`。
 
@@ -52,62 +50,42 @@ Customize → From GitHub Repository → `le0u0/caveman-hk` → 安裝 `caveman-
 
 ## 用法
 
-唔使記 combo，直接行 `/caveman-hk init`，AI 會逐條問你 3 條設定並自動寫入 global rule：
+行 `/caveman-hk init` 揀開邊幾個 mode（全 on/off，全部唔開就照用 default `caveman-hk`）：
 
-1. **壓縮程度（`length`）**：`full`（簡潔廣東話） / `ultra`（最短重點，零語氣詞）
-2. **JFFT（`jfft`）**：`on` / `off`
-3. **粗口程度（`diu`）**：
-   - `0` — 冇粗口
-   - `1` — 輕度（成段 1 句點綴）
-   - `2` — 中度（每 1–2 句自然粗口）
-   - `3` — 爆粗（句句地道粗口，火力全開）
+- **`0傾mode`**：最短重點直出
+- **`爛口mode`**：香港粗口
+- **`jfft台`**：JFFT feel
 
 | 指令 | 作用 |
 | --- | --- |
-| `/caveman-hk init` | 互動式逐項設定，每個 chat 自動套用 |
-| `/caveman-hk update` | 更新至最新版 |
+| `/caveman-hk init` | 揀 mode，每個 chat 自動開 |
+| `/caveman-hk update` | update 新版，順手轉埋舊 rule |
 | `stop caveman-hk` / `normal mode` | 暫停 |
 
-> 遇上安全警告或破壞性指令（`DROP TABLE`、`rm -rf`）會自動轉返清晰完整廣東話；code、commit、PR 一律正常英文。
+> 遇到安全警告或者高危操作（例如 `DROP TABLE`、`rm -rf`）會自動講清楚唔玩嘢；code、commit、PR 照寫正常英文。
 
 ## 例子
 
-**問：「Should we deploy this PR now?」**
+問：「Should we deploy this PR now?」
 
-### 長度（`length`）
-| 設定 | 回覆 |
+| Mode | 回覆 |
 | --- | --- |
-| `full` | `Approach make sense。Deploy 前 double check edge case，費事出 bug 難 handle。` |
-| `ultra` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
-
-### JFFT（`jfft`，以 `ultra` 為例）
-| 設定 | 回覆 |
-| --- | --- |
-| `jfft:off` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
-| `jfft:on` | `師兄 approach firm，未 check edge case 唔建議 deploy，check 晒先。` |
-
-### 粗口（`diu`，以 `ultra` 為例）
-| 設定 | 回覆 |
-| --- | --- |
-| `diu:0` | `Approach OK，check edge case 先 deploy 費事出 bug。` |
-| `diu:1` | `Approach OK 咪撚急住 deploy，check edge case 先。` |
-| `diu:2` | `Approach 冇撚問題，咪撚急住 deploy。Check 撚晒啲 edge case 先啦屌，費事 prod 仆街。` |
-| `diu:3` | `屌 approach 係冇撚問題但你咪撚咁急 deploy。Check 撚晒啲閪 edge case 先啦仆街，一陣 prod 爆到柒晒邊撚個執？` |
-
-### 疊加示例（`ultra + jfft:on + diu:2`）
-> `師兄 approach 算 firm 但咪撚急住 deploy，未 check 撚晒 edge case 0 firm，check 咗先啦屌。`
+| Default（全 off） | `Approach make sense，不過 deploy 前最好 check 晒 edge case，費事出 bug 難 handle。` |
+| `0傾mode` | `Approach OK，check 晒 edge case 先 deploy，費事出 bug。` |
+| `爛口mode` | `Approach 冇撚問題，不過咪撚急住 deploy，check 撚晒啲 edge case 先啦屌，費事 prod 仆街難執。` |
+| `jfft台` | `師兄呀個 approach 算 firm，但未 check edge case 唔建議 deploy 住，check 晒先啦。` |
+| `0傾mode + 爛口mode + jfft台` | `師兄 approach 算 firm 但咪撚急住 deploy，未 check 撚晒 edge case 0 firm，check 咗先啦屌。` |
 
 ## 點樣慳Token?
 
-粵語專用字（`嘅/喎/㗎/喺/啲`）喺 tokenizer 通常 1 字 = 1–2 tokens，長講口語反而貴。呢個 plugin 靠 4 點慳：
+廣東話字喺 tokenizer 通常貴過英文，所以係靠**唔廢話**嚟慳 token，唔係斬到唔似人話：
 
-- **走廢話**：唔講開場白、客套話、重複總結
-- **減語氣詞**：`full` 限 0–1 個，`ultra` 零語氣詞
-- **保留英文 tech terms**：`deploy`、`edge case`、`API` 唔硬譯，更短更自然
-- **按需載入**：主檔 `SKILL.md` 不足 60 行，`diu` / `jfft` / `init` / `update` 用到先讀，減 input context
+- **直接答**：唔講開場白、唔客套、唔重覆問題、唔寫總結
+- **日常英文照講**：`deploy`、`replace`、`edge case`、`API` 唔硬譯，短啲又順口啲
+- **用到先讀**：主檔 `SKILL.md` 好短，開咗邊個 mode 先讀邊個檔，唔會嘥 context
 
-## 鳴謝同授權
+## 其他
 
 - 靈感：[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
 - Release workflow：[le0u0/repo-kit](https://github.com/le0u0/repo-kit)
-- 授權：[MIT](LICENSE) © [le0u0](https://github.com/le0u0)
+- License：[MIT](LICENSE) © [le0u0](https://github.com/le0u0)
